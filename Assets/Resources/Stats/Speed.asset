@@ -15,7 +15,7 @@ MonoBehaviour:
   statName: Speed
   key: speed
   statIcon: {fileID: 0}
-  costPerUnitStat: 15
+  costPerUnitStat: 25
   minimumValue: 0
   maximumValue: 0.5
   clampToInteger: 0

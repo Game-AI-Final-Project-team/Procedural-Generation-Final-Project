@@ -21,6 +21,9 @@ public class EnemyMovementScript : MonoBehaviour
     [Header("Stat Data")]
     [SerializeField] EnemyStatData scaleStatData;
     [SerializeField] EnemyStatData speedStatData;
+    [SerializeField] EnemyStatData accelerationStatData;
+    [SerializeField] EnemyStatData rotationSpeedStatData;
+    [SerializeField] EnemyStatData rotationAccelerationStatData;
 
 
     [HideInInspector] public EnemyStats enemyStats;
@@ -64,7 +67,15 @@ public class EnemyMovementScript : MonoBehaviour
 
         StatFloat speedStat = EnemyStatManager.GetStatData(speedStatData.key) as StatFloat;
         maxLinearSpeed = speedStat.statValue;
-        // linearAcceleration = (enemyStats.GetStat(StatType.Acceleration) as StatFloat).statValue;
+
+        StatFloat accelerationStat = EnemyStatManager.GetStatData(accelerationStatData.key) as StatFloat;
+        linearAcceleration = accelerationStat.statValue;
+
+        StatFloat rotationSpeedStat = EnemyStatManager.GetStatData(rotationSpeedStatData.key) as StatFloat;
+        maxRotationSpeed = rotationSpeedStat.statValue;
+
+        StatFloat rotationAccelerationStat = EnemyStatManager.GetStatData(rotationAccelerationStatData.key) as StatFloat;
+        rotationAcceleration = rotationAccelerationStat.statValue;
     }
 
     private void FixedUpdate()

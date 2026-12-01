@@ -448,6 +448,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovementScript
   scaleStatData: {fileID: 11400000, guid: f9d5a3d213c2d8b499586340d4672cc7, type: 2}
   speedStatData: {fileID: 11400000, guid: fb34cfb19ba88b247b9c1af6f2327dfb, type: 2}
+  accelerationStatData: {fileID: 11400000, guid: ee0d4cded23ca5545ac1ecfefb1e2666, type: 2}
+  rotationSpeedStatData: {fileID: 11400000, guid: 089717d4457f95a4587e6e293f4577b2, type: 2}
+  rotationAccelerationStatData: {fileID: 11400000, guid: 93ac8a981d054474f97cce5632d12fc2, type: 2}
   rb: {fileID: 9125140229789921480}
   player: {fileID: 0}
   wallRadius: 1.4
