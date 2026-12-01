@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using UnityEngine;
 using static EnemyStatManager;
@@ -80,7 +81,8 @@ public class EnemyMovementScript : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (target == null) return;
+		// Rotation + Movement /////////////////////////////////////////////////////////////////////////
+		if (target == null) return;
 
         distance = (target.position - transform.position);
         Vector2 direction = distance.normalized;
@@ -116,7 +118,19 @@ public class EnemyMovementScript : MonoBehaviour
 			rotationVelocity = Math.Sign(rotationVelocity) * maxRotationSpeed;
 
 		transform.Rotate(0, 0, rotationVelocity);
-        //////////////
+		//////////////////////////////////////////////////////////////////////////////////////////////////
+
+		// Staying clear of walls and other enemies //////////////////////////////////////////////////////
+
+		Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, allyRadius, enemy);
+        foreach (Collider2D col in hits)
+        {
+            if(col.transform != transform)
+            {
+                Vector2 friendDir = (transform.position - col.transform.position).normalized;
+                transform.position += (Vector3)friendDir * (allyRadius - Vector3.Distance(transform.position, col.transform.position));
+			}
+        }
 
 		/*
         if (avTotal != 0)
@@ -255,9 +269,9 @@ public class EnemyMovementScript : MonoBehaviour
             }
         }
         */
-    }
+	}
 
-    static double DeltaAngle(double current, double target)
+	static double DeltaAngle(double current, double target)
     {
         double diff = (target - current) % 360.0;
         if (diff > 180.0) diff -= 360.0;
