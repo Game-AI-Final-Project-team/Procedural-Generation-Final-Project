@@ -6,3 +6,10 @@ The requirements of creating a Unity Plugin may not be known to us until late in
 We will have to research the end process of converting Unity scripts into a Unity plugin. We may have to scrap code that we made beforehand if the process of making a Unity plugin is too limiting.
 The design of our Unty plugin needs to be generic enough to be useful as an actual plugin.
 This will be a challenge that will be faced in the stat allocation and inputs that the enemies get from the developer. We will need to abstract the inputs of the enemies so that they are generic enough for different projects.
+
+
+CHANGES:
+Added many new stats for the enemies.
+Fixed enemy rotation.
+Implemented stat allocation.
+Fixed enemy speed, and attack speed.
