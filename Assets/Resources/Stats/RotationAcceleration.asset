@@ -15,7 +15,7 @@ MonoBehaviour:
   statName: Rotation Acceleration
   key: rot_acceleration
   statIcon: {fileID: 0}
-  costPerUnitStat: 10
+  costPerUnitStat: 0.1
   minimumValue: 0
-  maximumValue: 10
+  maximumValue: 20
   clampToInteger: 0
