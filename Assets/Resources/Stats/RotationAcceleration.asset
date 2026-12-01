@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b322918fb03a6964eba18440ab443706, type: 3}
   m_Name: RotationAcceleration
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStatData
-  statName: RotationAcceleration
+  statName: Rotation Acceleration
   key: rot_acceleration
   statIcon: {fileID: 0}
   costPerUnitStat: 10
