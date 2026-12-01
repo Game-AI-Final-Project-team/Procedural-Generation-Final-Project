@@ -15,7 +15,7 @@ MonoBehaviour:
   statName: Rotation Speed
   key: rot_speed
   statIcon: {fileID: 0}
-  costPerUnitStat: 10
+  costPerUnitStat: 2
   minimumValue: 0
-  maximumValue: 10
+  maximumValue: 20
   clampToInteger: 0
