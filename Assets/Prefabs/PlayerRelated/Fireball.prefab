@@ -171,6 +171,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireballScript
   moveSpeed: 10
-  damage: 20
+  damage: 3
   rb: {fileID: 7784760799932979502}
   fireballExplosion: {fileID: 2252378170372296705, guid: 2b27622f297466743bfdc01866de4675, type: 3}
