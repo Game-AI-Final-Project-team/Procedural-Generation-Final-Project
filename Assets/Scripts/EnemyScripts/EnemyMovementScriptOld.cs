@@ -57,7 +57,6 @@ public class EnemyMovementScriptOld : MonoBehaviour
 
 		// Rotation
 		Vector2 direction = targetPos - transform.position;
-
 		
 		double targetAngle = Math.Atan2(direction.y, direction.x) * 180.0 / Math.PI;
 		double diff = DeltaAngle(transform.eulerAngles.z, targetAngle);
@@ -80,8 +79,6 @@ public class EnemyMovementScriptOld : MonoBehaviour
 			rotationVelocity = Math.Sign(rotationVelocity) * maxRotationSpeed;
 
 		transform.Rotate(0, 0, rotationVelocity);
-
-        
     }
 
     static double DeltaAngle(double current, double target)

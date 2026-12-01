@@ -1,12 +1,12 @@
 Main groups of feedback:
 1. Character controlling/enemy gameplay
-Lots of people gave feedback on how it felt to play the test scene. People gave feedback that the enemy movement felt simple and not engaging, and that it was hard to control the player character. Generally this feedback is valuable but not a priority to us, as the project is mainly about creating a set of tools that could be used to implement content by a developer.
+Lots of people gave feedback on how it felt to play the test scene. People gave feedback that the enemy movement felt simple and not engaging, and that it was hard to control the player character. Generally this feedback is valuable but not a priority to us, as the project is mainly about creating a set of tools that could be used to implement content by a developer. 2 responses. 
 2. visibility of stats
-It was hard for the players to tell what the stats actually are doing in the game, other than an enemy dying in one or two hits, or its size being bigger. Testers wanted more of the stats to be visible to the user so they could see what is actually changing. This is good feedback that we will improve on.
+It was hard for the players to tell what the stats actually are doing in the game, other than an enemy dying in one or two hits, or its size being bigger. Testers wanted more of the stats to be visible to the user so they could see what is actually changing. This is good feedback that we will improve on. 5 responses. 
 3. Enemy Behavior
-The limited enemy behavior made the stats blend together. If there were multiple behavior types it could help differentiate the enemies. This would be a good addition to the system but it might not get implemented due to time.
+The limited enemy behavior made the stats blend together. If there were multiple behavior types it could help differentiate the enemies. This would be a good addition to the system but it might not get implemented due to time. 4 responses. 
 4. More stats
-The system revolves around having lots of variance and customizability with its stats. The more stats we have the better the system. This is something that has no real end to how many stats there could be, so with any extra time more stats are always good to add.
+The system revolves around having lots of variance and customizability with its stats. The more stats we have the better the system. This is something that has no real end to how many stats there could be, so with any extra time more stats are always good to add. 3 responses. 
 
 
 All Feedback:

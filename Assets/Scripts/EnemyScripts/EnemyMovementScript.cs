@@ -29,7 +29,7 @@ public class EnemyMovementScript : MonoBehaviour
     [HideInInspector] public EnemyStats enemyStats;
 
     public Rigidbody2D rb;
-    public GameObject player;
+    [HideInInspector] public GameObject player;
 
     float rotate = 0.0f;
     float destRotate = 0.0f;
@@ -45,7 +45,7 @@ public class EnemyMovementScript : MonoBehaviour
 
     [SerializeField] public LayerMask enemy;
 
-    public void Init(Transform toTrack, float points)
+	public void Init(Transform toTrack, float points)
     {
         wallRadius = transform.localScale.x * wallRadius;
         avTotal = rotationVelocity;
@@ -83,6 +83,42 @@ public class EnemyMovementScript : MonoBehaviour
         if (target == null) return;
 
         distance = (target.position - transform.position);
+        Vector2 direction = distance.normalized;
+
+		// Movement
+		velocity *= damping;
+		velocity += direction * linearAcceleration * Time.fixedDeltaTime;
+
+		Vector2 normalizedVelocity = velocity.normalized;
+		if (velocity.magnitude > maxLinearSpeed) { velocity = normalizedVelocity * maxLinearSpeed; }
+
+		transform.position += (Vector3)velocity;
+
+		// Rotation // 
+		double targetAngle = Math.Atan2(direction.y, direction.x) * 180.0 / Math.PI;
+		double diff = DeltaAngle(transform.eulerAngles.z, targetAngle);
+
+		if (Math.Abs(diff) > 0.5)
+		{
+			if (diff > 0)
+			{
+				if (rotationVelocity < 0) rotationVelocity = 0;
+				rotationVelocity += rotationAcceleration * Time.fixedDeltaTime;
+			}
+			else
+			{
+				if (rotationVelocity > 0) rotationVelocity = 0;
+				rotationVelocity -= rotationAcceleration * Time.fixedDeltaTime;
+			}
+		}
+
+		if (Math.Abs(rotationVelocity) > maxRotationSpeed)
+			rotationVelocity = Math.Sign(rotationVelocity) * maxRotationSpeed;
+
+		transform.Rotate(0, 0, rotationVelocity);
+        //////////////
+
+		/*
         if (avTotal != 0)
         {
             rotate = Mathf.Atan((distance.y / distance.x)) + avTotal;
@@ -95,8 +131,9 @@ public class EnemyMovementScript : MonoBehaviour
         }
 
         fixRotation();
+        
 
-        float distanceValue = distance.magnitude;
+		float distanceValue = distance.magnitude;
         RaycastHit2D hitCurrent = Physics2D.Linecast(new Vector2(transform.position.x, transform.position.y) + (new Vector2(distanceValue * Mathf.Cos(rotate), distanceValue * Mathf.Sin(rotate)).normalized) * (transform.localScale.x / 1.5f),
                     (new Vector2(distanceValue * Mathf.Cos(rotate), distanceValue * Mathf.Sin(rotate)).normalized) * 5f + new Vector2(transform.position.x, transform.position.y));
 
@@ -113,7 +150,7 @@ public class EnemyMovementScript : MonoBehaviour
         if (hitDest && ((hitDest.collider.gameObject.CompareTag("Wall")) || (hitDest.collider.gameObject.CompareTag("Enemy"))))
         {
             if (hitCurrent && ((hitCurrent.collider.gameObject.CompareTag("Wall")) || (hitCurrent.collider.gameObject.CompareTag("Enemy"))))
-            {
+            { 
                 if (rotationVelocity < maxRotationSpeed && rotationVelocity >= 0)
                 {
                     rotationVelocity += rotationAcceleration;
@@ -152,7 +189,6 @@ public class EnemyMovementScript : MonoBehaviour
                     avTotal = rotationVelocity;
                     triggered = false;
                 }
-
             }
             else if (!hitCurrent || (!(hitCurrent.collider.gameObject.CompareTag("Wall")) && !(hitCurrent.collider.gameObject.CompareTag("Enemy"))))
             {
@@ -217,8 +253,8 @@ public class EnemyMovementScript : MonoBehaviour
                 float enDistance = ((2 / (transform.position - circle2.collider.GetComponent<Transform>().position).sqrMagnitude)) ;
                 rb.AddForce(((transform.position - circle2.collider.GetComponent<Transform>().position) * enDistance) * linearAcceleration * 1000 * Time.fixedDeltaTime);
             }
-
         }
+        */
     }
 
     static double DeltaAngle(double current, double target)
