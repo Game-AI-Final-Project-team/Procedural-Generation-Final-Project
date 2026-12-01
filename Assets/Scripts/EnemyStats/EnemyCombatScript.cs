@@ -10,13 +10,13 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
     [Header("Shooting")]
     [SerializeField] GameObject fireballPrefab;
     [SerializeField] float fireRate = 10f;
-    [SerializeField] float range = 10f;
+    [SerializeField] int range = 10;
     private bool canShoot = true;
 
     [Header("Stat Data")]
     [SerializeField] EnemyStatData healthStatData;
     [SerializeField] EnemyStatData damageStatData;
-    [SerializeField] EnemyStatData firerateStatData;
+    [SerializeField] EnemyStatData fireRateStatData;
     [SerializeField] EnemyStatData rangeStatData;
     [SerializeField] EnemyStatData projectileSpeed;
     [SerializeField] EnemyStatData projectileLifetime;
@@ -49,8 +49,8 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
         damage = damageStat.statValue;
         rb = GetComponent<Rigidbody2D>();
 
-        StatInt firerateStat = EnemyStatManager.GetStatData(firerateStatData.key) as StatInt;
-        fireRate = firerateStat.statValue;
+        StatFloat fireRateStat = EnemyStatManager.GetStatData(fireRateStatData.key) as StatFloat;
+        fireRate = fireRateStat.statValue;
 
         StatInt rangeStat = EnemyStatManager.GetStatData(rangeStatData.key) as StatInt;
         range = rangeStat.statValue;
@@ -73,17 +73,14 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
 
         if (!canShoot) return;
 
-        Vector3 toPlayer = player.position - transform.position;
-        if (toPlayer.magnitude > range) return;
-
-        Shoot(toPlayer.normalized);
+        Shoot();
 
         
     }
 
-    void Shoot(Vector3 dir)
+    void Shoot()
     {
-        Vector3 spawnPos = transform.position + dir * 1;
+        Vector3 spawnPos = transform.position + transform.right * 1;
         GameObject fireball = Instantiate(fireballPrefab, spawnPos, Quaternion.identity);
         if (fireball.TryGetComponent<EnemyFireballScript>(out var fScript))
             fScript.Init(transform.position, damage, rb.linearVelocity, _projectileSpeed, _projectileLifetime);

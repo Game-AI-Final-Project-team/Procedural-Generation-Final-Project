@@ -480,8 +480,8 @@ MonoBehaviour:
   range: 15
   healthStatData: {fileID: 11400000, guid: 2af78e1619bf8b14a9bf66d6612f71c0, type: 2}
   damageStatData: {fileID: 11400000, guid: 986bc66874dbb274a9a2d1c78dde87ca, type: 2}
-  firerateStatData: {fileID: 11400000, guid: 14b0629b731413c4c83c422b77885bfb, type: 2}
+  fireRateStatData: {fileID: 11400000, guid: 14b0629b731413c4c83c422b77885bfb, type: 2}
   rangeStatData: {fileID: 11400000, guid: b2365b6f17f7e634790a5fe53808a231, type: 2}
-  projectileSpeed: {fileID: 11400000, guid: 14b0629b731413c4c83c422b77885bfb, type: 2}
-  projectileLifetime: {fileID: 0}
+  projectileSpeed: {fileID: 11400000, guid: 7bdffcc64ff43274d98a78abaf5f7b73, type: 2}
+  projectileLifetime: {fileID: 11400000, guid: d289a50f18845f84a95bb01c48dd8c0a, type: 2}
   spawnFrames: 0.5

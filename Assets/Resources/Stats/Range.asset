@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b322918fb03a6964eba18440ab443706, type: 3}
   m_Name: Range
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStatData
-  statName: Speed
-  key: speed
+  statName: Range
+  key: range
   statIcon: {fileID: 0}
   costPerUnitStat: 25
   minimumValue: 7
   maximumValue: 100
-  clampToInteger: 0
+  clampToInteger: 1

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: AttackSpeed
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStatData
   statName: Attack Speed
-  key: Attack Speed
+  key: attackSpeed
   statIcon: {fileID: 0}
   costPerUnitStat: 15
-  minimumValue: 0.1
+  minimumValue: 0.7
   maximumValue: 3
   clampToInteger: 0
