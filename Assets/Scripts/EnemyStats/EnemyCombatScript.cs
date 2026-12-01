@@ -22,6 +22,8 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
     private int maxHealth;
     private int currentHealth;
 
+    public float spawnFrames;
+
     Rigidbody2D rb;
 
     public int MaxHealth => maxHealth;
@@ -43,6 +45,11 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
 
     void Update()
     {
+
+        if (spawnFrames > 0)
+        {
+            spawnFrames -= Time.deltaTime;
+        }
         if (player == null) return;
 
         if (!canShoot) return;
@@ -51,6 +58,8 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
         if (toPlayer.magnitude > range) return;
 
         Shoot(toPlayer.normalized);
+
+        
     }
 
     void Shoot(Vector3 dir)
@@ -71,14 +80,17 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
 
     public void Hurt(int damage)
     {
-        if (currentHealth <= 0) return;
+        if (spawnFrames <= 0)
+        {
+            if (currentHealth <= 0) return;
 
-        currentHealth = Mathf.Max(currentHealth - damage, 0);
-        
-        healthText.text = $"{currentHealth}";
-        
-        if (currentHealth == 0)
-            Die();
+            currentHealth = Mathf.Max(currentHealth - damage, 0);
+
+            healthText.text = $"{currentHealth}";
+
+            if (currentHealth == 0)
+                Die();
+        }
     }
 
     void Die()

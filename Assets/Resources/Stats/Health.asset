@@ -15,7 +15,7 @@ MonoBehaviour:
   statName: Health
   key: health
   statIcon: {fileID: 0}
-  costPerUnitStat: 0.5
+  costPerUnitStat: 0.3
   minimumValue: 1
   maximumValue: 9999
   clampToInteger: 1
