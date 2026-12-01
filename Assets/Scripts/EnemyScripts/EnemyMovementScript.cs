@@ -81,13 +81,33 @@ public class EnemyMovementScript : MonoBehaviour
 
     private void FixedUpdate()
     {
+		// Staying clear of walls and other enemies ////////////////////////////////////////////////////
+		Collider2D[] allyHits = Physics2D.OverlapCircleAll(transform.position, allyRadius, enemy);
+		foreach (Collider2D col in allyHits)
+		{
+			if (col.transform != transform)
+			{
+				Vector2 friendDir = (transform.position - col.transform.position).normalized;
+				velocity += friendDir * linearAcceleration * 2 * Time.fixedDeltaTime;
+			}
+		}
+
+		Collider2D[] wallHits = Physics2D.OverlapCircleAll(transform.position, wallRadius, wall);
+		foreach (Collider2D col in wallHits)
+		{
+			if (col.transform != transform)
+			{
+				Vector2 wallDir = (transform.position - col.transform.position).normalized;
+				velocity += wallDir * linearAcceleration * 10 * Time.fixedDeltaTime;
+			}
+		}
+
 		// Rotation + Movement /////////////////////////////////////////////////////////////////////////
 		if (target == null) return;
 
         distance = (target.position - transform.position);
         Vector2 direction = distance.normalized;
 
-		// Movement
 		velocity *= damping;
 		velocity += direction * linearAcceleration * Time.fixedDeltaTime;
 
@@ -119,18 +139,6 @@ public class EnemyMovementScript : MonoBehaviour
 
 		transform.Rotate(0, 0, rotationVelocity);
 		//////////////////////////////////////////////////////////////////////////////////////////////////
-
-		// Staying clear of walls and other enemies //////////////////////////////////////////////////////
-
-		Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, allyRadius, enemy);
-        foreach (Collider2D col in hits)
-        {
-            if(col.transform != transform)
-            {
-                Vector2 friendDir = (transform.position - col.transform.position).normalized;
-                transform.position += (Vector3)friendDir * (allyRadius - Vector3.Distance(transform.position, col.transform.position));
-			}
-        }
 
 		/*
         if (avTotal != 0)

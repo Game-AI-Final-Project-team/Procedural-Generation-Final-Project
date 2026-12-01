@@ -453,8 +453,8 @@ MonoBehaviour:
   rotationAccelerationStatData: {fileID: 11400000, guid: 93ac8a981d054474f97cce5632d12fc2, type: 2}
   rb: {fileID: 9125140229789921480}
   player: {fileID: 0}
-  wallRadius: 1.4
-  allyRadius: 1.2
+  wallRadius: 4
+  allyRadius: 4
   avTotal: 0
   wall:
     serializedVersion: 2
