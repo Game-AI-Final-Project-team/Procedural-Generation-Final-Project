@@ -9,10 +9,11 @@ public class EnemyFireballScript : MonoBehaviour
 
     private int damage;
 
-    public void Init(Vector2 origin, int damage, Vector2 force)
+    public void Init(Vector2 origin, int damage, Vector2 force, float projectileSpeed, int lifetime)
     {
         this.damage = damage;
-        Invoke(nameof(KillProjectile), 10);
+        moveSpeed = projectileSpeed;
+        Invoke(nameof(KillProjectile), lifetime);
 
         Vector2 direction = ((Vector2)transform.position - origin).normalized;
         rb.linearVelocity = (direction * moveSpeed) + force;

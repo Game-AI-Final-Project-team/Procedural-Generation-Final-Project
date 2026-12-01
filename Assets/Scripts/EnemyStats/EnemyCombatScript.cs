@@ -16,11 +16,20 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
     [Header("Stat Data")]
     [SerializeField] EnemyStatData healthStatData;
     [SerializeField] EnemyStatData damageStatData;
+    [SerializeField] EnemyStatData firerateStatData;
+    [SerializeField] EnemyStatData rangeStatData;
+    [SerializeField] EnemyStatData projectileSpeed;
+    [SerializeField] EnemyStatData projectileLifetime;
 
     private Transform player;
     private int damage;
     private int maxHealth;
     private int currentHealth;
+
+    private int _projectileLifetime;
+    private float _projectileSpeed;
+
+    public float spawnFrames;
 
     Rigidbody2D rb;
 
@@ -39,10 +48,27 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
         StatInt damageStat = EnemyStatManager.GetStatData(damageStatData.key) as StatInt;
         damage = damageStat.statValue;
         rb = GetComponent<Rigidbody2D>();
+
+        StatInt firerateStat = EnemyStatManager.GetStatData(firerateStatData.key) as StatInt;
+        fireRate = firerateStat.statValue;
+
+        StatInt rangeStat = EnemyStatManager.GetStatData(rangeStatData.key) as StatInt;
+        range = rangeStat.statValue;
+
+        StatInt projectileLife = EnemyStatManager.GetStatData(projectileLifetime.key) as StatInt;
+        _projectileLifetime = projectileLife.statValue;
+
+        StatInt projSpeed = EnemyStatManager.GetStatData(projectileSpeed.key) as StatInt;
+        _projectileSpeed = projSpeed.statValue;
     }
 
     void Update()
     {
+
+        if (spawnFrames > 0)
+        {
+            spawnFrames -= Time.deltaTime;
+        }
         if (player == null) return;
 
         if (!canShoot) return;
@@ -51,6 +77,8 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
         if (toPlayer.magnitude > range) return;
 
         Shoot(toPlayer.normalized);
+
+        
     }
 
     void Shoot(Vector3 dir)
@@ -58,7 +86,7 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
         Vector3 spawnPos = transform.position + dir * 1;
         GameObject fireball = Instantiate(fireballPrefab, spawnPos, Quaternion.identity);
         if (fireball.TryGetComponent<EnemyFireballScript>(out var fScript))
-            fScript.Init(transform.position, damage, rb.linearVelocity);
+            fScript.Init(transform.position, damage, rb.linearVelocity, _projectileSpeed, _projectileLifetime);
         canShoot = false;
         StartCoroutine(ShotCooldown());
     }
@@ -71,14 +99,17 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
 
     public void Hurt(int damage)
     {
-        if (currentHealth <= 0) return;
+        if (spawnFrames <= 0)
+        {
+            if (currentHealth <= 0) return;
 
-        currentHealth = Mathf.Max(currentHealth - damage, 0);
-        
-        healthText.text = $"{currentHealth}";
-        
-        if (currentHealth == 0)
-            Die();
+            currentHealth = Mathf.Max(currentHealth - damage, 0);
+
+            healthText.text = $"{currentHealth}";
+
+            if (currentHealth == 0)
+                Die();
+        }
     }
 
     void Die()
