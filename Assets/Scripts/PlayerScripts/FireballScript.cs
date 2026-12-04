@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class FireballScript : MonoBehaviour
 {
-	[SerializeField] float moveSpeed = 15;
+	[SerializeField] float moveSpeed = 20;
 	[SerializeField] int damage = 20;
 	[SerializeField] Rigidbody2D rb;
 	[SerializeField] ParticleSystem fireballExplosion;
@@ -14,7 +14,7 @@ public class FireballScript : MonoBehaviour
 
 		Vector2 direction = ((Vector2)transform.position - playerPos).normalized;
 		rb.linearVelocity = (direction * moveSpeed);
-		rb.linearVelocity += playerVelocity/2;
+		//rb.linearVelocity += playerVelocity/2;
     }
 
 	private void OnCollisionEnter2D(Collision2D collision)
