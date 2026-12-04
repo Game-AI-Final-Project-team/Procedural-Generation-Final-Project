@@ -151,6 +151,8 @@ public class EnemyMovementScript : MonoBehaviour
 
 		transform.Rotate(0, 0, rotationVelocity);*/
         //////////////////////////////////////////////////////////////////////////////////////////////////
+        
+        if (target == null) return;
 
         distance = (target.position - transform.position);
 

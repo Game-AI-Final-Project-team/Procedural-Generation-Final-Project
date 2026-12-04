@@ -10,17 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7224430c19bc2b54cb387c2300cdd2f5, type: 3}
-  m_Name: TestEnemyTypeData
+  m_Name: OceanEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTypeData
   enemyName: TestEnemy
   key: test_enemy
   enemyIcon: {fileID: 0}
-  enemyColor: {r: 0.8301887, g: 0.254539, b: 0.254539, a: 1}
+  enemyColor: {r: 0.16602883, g: 0.80205035, b: 0.8584906, a: 1}
   valuedStats:
   - enemyStatData: {fileID: 11400000, guid: 14b0629b731413c4c83c422b77885bfb, type: 2}
     enemyWeight: 1
   - enemyStatData: {fileID: 11400000, guid: 986bc66874dbb274a9a2d1c78dde87ca, type: 2}
-    enemyWeight: 1
+    enemyWeight: 0.5
   - enemyStatData: {fileID: 11400000, guid: 2af78e1619bf8b14a9bf66d6612f71c0, type: 2}
-    enemyWeight: 1
-  perlinNoiseFactor: 1
+    enemyWeight: 0.4
+  - enemyStatData: {fileID: 11400000, guid: fb34cfb19ba88b247b9c1af6f2327dfb, type: 2}
+    enemyWeight: 0.9
+  - enemyStatData: {fileID: 11400000, guid: f9d5a3d213c2d8b499586340d4672cc7, type: 2}
+    enemyWeight: 0.2
+  - enemyStatData: {fileID: 11400000, guid: b2365b6f17f7e634790a5fe53808a231, type: 2}
+    enemyWeight: 0.378
+  - enemyStatData: {fileID: 11400000, guid: ee0d4cded23ca5545ac1ecfefb1e2666, type: 2}
+    enemyWeight: 0.785
+  perlinNoiseFactor: 0.3

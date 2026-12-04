@@ -119,93 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &239115248
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 239115250}
-  - component: {fileID: 239115249}
-  m_Layer: 0
-  m_Name: WFCRegionGenerator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &239115249
+--- !u!114 &239115249 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 353343509883786352, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+  m_PrefabInstance: {fileID: 4241164382433997253}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 239115248}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39badba6d2f740340ab72f64d1418ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WFCRegionGeneration
-  width: 80
-  height: 80
-  wrap: 0
-  randomSeed: 1
-  seed: 43
-  maxAttempts: 20
-  tiles:
-  - name: Grass
-    weight: 1.4
-    canTouchSelf: 1
-    canTouch: 0100000003000000i
-    gizmoColor: {r: 0.06755074, g: 0.6226415, b: 0.1008148, a: 1}
-  - name: Forest
-    weight: 1
-    canTouchSelf: 1
-    canTouch: 0000000002000000i
-    gizmoColor: {r: 0.062032744, g: 0.3207547, b: 0.07843062, a: 1}
-  - name: Deep Forest
-    weight: 0.7
-    canTouchSelf: 1
-    canTouch: 01000000i
-    gizmoColor: {r: 0.015574938, g: 0.13207549, b: 0.02216929, a: 1}
-  - name: Beach
-    weight: 1.5
-    canTouchSelf: 1
-    canTouch: 0000000004000000i
-    gizmoColor: {r: 0.9056604, g: 0.9031538, b: 0.61089355, a: 1}
-  - name: Ocean
-    weight: 1
-    canTouchSelf: 1
-    canTouch: 0300000005000000i
-    gizmoColor: {r: 0.13336597, g: 0.33201945, b: 0.764151, a: 1}
-  - name: DeepOcean
-    weight: 1.1
-    canTouchSelf: 1
-    canTouch: 04000000i
-    gizmoColor: {r: 0.04392132, g: 0.17046306, b: 0.4433962, a: 1}
-  prefabs: []
-  cellSize: 10
-  centerOnTransform: 1
-  offset: {x: 0, y: 0, z: 0}
-  generateOnStart: 1
-  drawGizmos: 1
---- !u!4 &239115250
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 239115248}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &360775035
 GameObject:
   m_ObjectHideFlags: 0
@@ -488,7 +412,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 742.4, y: 351.427}
+  m_SizeDelta: {x: 742.4, y: 431}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &438719585
 MonoBehaviour:
@@ -734,7 +658,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000i
+  m_ApplyToSortingLayers: 000000005d9ef1f3i
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -1021,6 +945,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 151718870520953520, guid: c7f6c977eedf6784ea2658e09a10a4cb, type: 3}
+      propertyPath: invincible
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2273001019142630835, guid: c7f6c977eedf6784ea2658e09a10a4cb, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1113,6 +1041,10 @@ PrefabInstance:
       propertyPath: maxEnemiesAtOnce
       value: 16
       objectReference: {fileID: 0}
+    - target: {fileID: 7008399798255849602, guid: 096b32a723cc7a848a26857be6c9fc42, type: 3}
+      propertyPath: regionGeneration
+      value: 
+      objectReference: {fileID: 239115249}
     - target: {fileID: 7008399798255849602, guid: 096b32a723cc7a848a26857be6c9fc42, type: 3}
       propertyPath: randomPointVariance
       value: 20
@@ -1280,8 +1212,8 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2273001019142630835, guid: c7f6c977eedf6784ea2658e09a10a4cb, type: 3}
   m_PrefabInstance: {fileID: 874725814}
   m_PrefabAsset: {fileID: 0}
---- !u!224 &913466677 stripped
-RectTransform:
+--- !u!4 &913466677 stripped
+Transform:
   m_CorrespondingSourceObject: {fileID: 3125725496602466978, guid: c7f6c977eedf6784ea2658e09a10a4cb, type: 3}
   m_PrefabInstance: {fileID: 874725814}
   m_PrefabAsset: {fileID: 0}
@@ -1842,7 +1774,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: 351.43}
+  m_AnchoredPosition: {x: 0, y: 439}
   m_SizeDelta: {x: 196.69995, y: 65.600006}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &1590845030
@@ -2667,6 +2599,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fe93c2a2daaf834aa4af2bf1bba7052, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuProxy
+--- !u!1001 &4241164382433997253
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3831370377906298197, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+      propertyPath: m_Name
+      value: WFCRegionGenerator
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554921249366327631, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554921249366327631, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554921249366327631, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554921249366327631, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554921249366327631, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554921249366327631, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554921249366327631, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554921249366327631, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554921249366327631, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5554921249366327631, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b689cd26466cd6b45ae1bb33eff11660, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2686,4 +2675,4 @@ SceneRoots:
   - {fileID: 1616136727}
   - {fileID: 2002935193}
   - {fileID: 1426198790}
-  - {fileID: 239115250}
+  - {fileID: 4241164382433997253}

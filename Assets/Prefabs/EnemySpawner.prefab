@@ -119,7 +119,14 @@ MonoBehaviour:
   randomPointVariance: 20
   spawnPositions: []
   player: {fileID: 0}
-  testEnemyTypeData: {fileID: 11400000, guid: 5c1aa9fb2ab9d9c45bf2016d140d2b10, type: 2}
+  regionGeneration: {fileID: 0}
+  enemyTypeData:
+  - {fileID: 11400000, guid: 5c1aa9fb2ab9d9c45bf2016d140d2b10, type: 2}
+  - {fileID: 11400000, guid: 6b87bd48f0567d94ea6fd40641c23e00, type: 2}
+  - {fileID: 11400000, guid: f553d6685d78f0f498f87df63ebad128, type: 2}
+  - {fileID: 11400000, guid: 3d23784d8f0275143b1e07d77619c7dc, type: 2}
+  - {fileID: 11400000, guid: bbe284cfde811ca45aa7d57fa8fb0238, type: 2}
+  - {fileID: 11400000, guid: 6bb5fe3d0dab2e54986f3c6a9e8d23ed, type: 2}
 --- !u!1 &7891780729735403424
 GameObject:
   m_ObjectHideFlags: 0

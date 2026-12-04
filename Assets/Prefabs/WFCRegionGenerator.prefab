@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3831370377906298197
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5554921249366327631}
+  - component: {fileID: 353343509883786352}
+  m_Layer: 0
+  m_Name: WFCRegionGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5554921249366327631
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3831370377906298197}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &353343509883786352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3831370377906298197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39badba6d2f740340ab72f64d1418ac3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WFCRegionGeneration
+  width: 80
+  height: 80
+  wrap: 0
+  randomSeed: 1
+  seed: 213213214
+  maxAttempts: 20
+  tiles:
+  - name: Grass
+    weight: 1.4
+    canTouchSelf: 1
+    canTouch: 0100000003000000i
+    gizmoColor: {r: 0.06755074, g: 0.6226415, b: 0.1008148, a: 1}
+  - name: Forest
+    weight: 1
+    canTouchSelf: 1
+    canTouch: 0000000002000000i
+    gizmoColor: {r: 0.062032744, g: 0.3207547, b: 0.07843062, a: 1}
+  - name: Deep Forest
+    weight: 0.7
+    canTouchSelf: 1
+    canTouch: 01000000i
+    gizmoColor: {r: 0.015574938, g: 0.13207549, b: 0.02216929, a: 1}
+  - name: Beach
+    weight: 1.5
+    canTouchSelf: 1
+    canTouch: 0000000004000000i
+    gizmoColor: {r: 0.9056604, g: 0.9031538, b: 0.61089355, a: 1}
+  - name: Ocean
+    weight: 1
+    canTouchSelf: 1
+    canTouch: 0300000005000000i
+    gizmoColor: {r: 0.13336597, g: 0.33201945, b: 0.764151, a: 1}
+  - name: DeepOcean
+    weight: 1.1
+    canTouchSelf: 1
+    canTouch: 04000000i
+    gizmoColor: {r: 0.04392132, g: 0.17046306, b: 0.4433962, a: 1}
+  prefabs:
+  - {fileID: 6250893008863136196, guid: 8f788ddff42b76e41b1a537f153de91f, type: 3}
+  - {fileID: 6250893008863136196, guid: 8e3c31f692585354dbc4b259803c9f9a, type: 3}
+  - {fileID: 6250893008863136196, guid: 13c1eb723aa59b849b816395adec1c10, type: 3}
+  - {fileID: 6250893008863136196, guid: 44a34dbc5fc854540ab017ba585aaaee, type: 3}
+  - {fileID: 6250893008863136196, guid: aec65d13d7568e4439eded99aa643c44, type: 3}
+  - {fileID: 6250893008863136196, guid: 831af50718210e94f84d5b1a69226e4b, type: 3}
+  cellSize: 5
+  centerOnTransform: 1
+  offset: {x: 0, y: 0, z: 0}
+  generateOnStart: 1
+  drawGizmos: 0

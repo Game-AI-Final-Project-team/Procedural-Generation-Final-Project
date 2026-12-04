@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] Transform hitbox;
     [Header ("Stats")]
     Vector2 movementInput = Vector2.zero;
     public Vector2 velocity = Vector2.zero;
@@ -35,7 +36,7 @@ public class PlayerMovement : MonoBehaviour
 		Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(mousePos);
 		Vector2 direction = mouseWorld - transform.position;  
 		float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-		transform.rotation = Quaternion.Euler(0, 0, angle);
+		hitbox.rotation = Quaternion.Euler(0, 0, angle);
 	}
 
 	private void FixedUpdate()

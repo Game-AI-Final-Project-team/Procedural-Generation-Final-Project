@@ -6,7 +6,8 @@ using static EnemyStatManager;
 public class EnemyCombatScript : MonoBehaviour, IHasHealth
 {
     [Header("UI")]
-    [SerializeField] TextMeshPro healthText;
+    [SerializeField] GameObject healthTextPrefab;
+    HealthTextScript healthText;
     [Header("Shooting")]
     [SerializeField] GameObject fireballPrefab;
     [SerializeField] float fireRate = 10f;
@@ -41,10 +42,13 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
     {
         player = playerTransform;
 
+        healthText = Instantiate(healthTextPrefab).GetComponent<HealthTextScript>();
+        healthText.SetFollow(transform);
+
         StatInt healthStat = EnemyStatManager.GetStatData(healthStatData.key) as StatInt;
         maxHealth = healthStat.statValue;
         currentHealth = maxHealth;
-        healthText.text = $"{currentHealth}";
+        healthText.UpdateText(currentHealth);
 
         StatInt damageStat = EnemyStatManager.GetStatData(damageStatData.key) as StatInt;
         damage = damageStat.statValue;
@@ -65,6 +69,7 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
 
     void Update()
     {
+        healthText.SetOffset(new Vector2(0, -0.75f * transform.localScale.y));
 
         if (spawnFrames > 0)
         {
@@ -77,8 +82,6 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
         if (GetComponent<EnemyMovementScript>().destRotate != GetComponent<EnemyMovementScript>().rotate) return;
 
         Shoot();
-
-        
     }
 
     void Shoot()
@@ -105,7 +108,7 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
 
             currentHealth = Mathf.Max(currentHealth - damage, 0);
 
-            healthText.text = $"{currentHealth}";
+            healthText.UpdateText(currentHealth);
 
             if (currentHealth == 0)
                 Die();
@@ -114,6 +117,7 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
 
     void Die()
     {
+        healthText.Destroy();
         Destroy(gameObject);
     }
 }

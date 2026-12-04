@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerAttackingScript : MonoBehaviour
 {
+	[SerializeField] PlayerMovement playerMovement;
 	[SerializeField] GameObject fireballPrefab;
 	bool attacking = false;
 
@@ -16,7 +17,7 @@ public class PlayerAttackingScript : MonoBehaviour
 		if(attacking)
 		{
 			attacking = false;
-			Vector2 playerVelocity = GetComponent<PlayerMovement>().velocity;
+			Vector2 playerVelocity = playerMovement.velocity;
 			playerVelocity *= 1 / Time.fixedDeltaTime;
 			Vector3 spawnPos = transform.position + transform.right * 1;
 			GameObject fireball = Instantiate(fireballPrefab, spawnPos, Quaternion.identity);

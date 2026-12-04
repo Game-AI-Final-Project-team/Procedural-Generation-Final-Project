@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemySpawnScript : MonoBehaviour
@@ -17,7 +18,8 @@ public class EnemySpawnScript : MonoBehaviour
 
 	[Header("References")]
 	[SerializeField] Transform player;
-    [SerializeField] EnemyTypeData testEnemyTypeData;
+    [SerializeField] WFCRegionGeneration regionGeneration;
+    [SerializeField] List<EnemyTypeData> enemyTypeData;
 
 	private void Start()
     {
@@ -62,7 +64,15 @@ public class EnemySpawnScript : MonoBehaviour
 
             pointsCurrentlyAllocated += pointsForEnemy;
 
-            eScript.Init(player, pointsForEnemy, testEnemyTypeData);
+            if (regionGeneration.TryGetTileAt(pos, out int tile))
+            {
+                eScript.Init(player, pointsForEnemy, enemyTypeData[tile]);
+            }
+            else
+            {
+                eScript.Init(player, pointsForEnemy, enemyTypeData[0]);
+            }
+
         }
         if (enemiesSpawned >= maxEnemiesTotal) return;
         StartCoroutine(SpawnTime());
@@ -71,12 +81,21 @@ public class EnemySpawnScript : MonoBehaviour
     [ContextMenu("Spawn Debug Enemy")]
     public void SpawnDebugEnemy()
     {
-        EnemyMovementScript eScript = Instantiate(enemies[0], player.transform.position, Quaternion.identity).GetComponent<EnemyMovementScript>();
+        Vector3 position = player.transform.position;
+        EnemyMovementScript eScript = Instantiate(enemies[0], position, Quaternion.identity).GetComponent<EnemyMovementScript>();
         eScript.gameObject.name = $"Debug Enemy";
 
         float pointsForEnemy = 100;
 
-        eScript.Init(player, pointsForEnemy, testEnemyTypeData);
+        if (regionGeneration.TryGetTileAt(position, out int tile))
+        {
+            eScript.Init(player, pointsForEnemy, enemyTypeData[tile]);
+        }
+        else
+        {
+            eScript.Init(player, pointsForEnemy, enemyTypeData[0]);
+        }
+    
         eScript.enemyStats.PrintStats();
     }
 
