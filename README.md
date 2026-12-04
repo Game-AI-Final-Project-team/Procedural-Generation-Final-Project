@@ -13,3 +13,4 @@ Added many new stats for the enemies.
 Fixed enemy rotation.
 Implemented stat allocation.
 Fixed enemy speed, and attack speed.
+
