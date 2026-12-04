@@ -9,7 +9,7 @@ public class EnemyTypeData : ScriptableObject
     [Tooltip("A key to represent this enemy. Must be unqiue. Duplicate enemies will be skipped.")]
     public string key;
     [Tooltip("An icon that will be shown to represent this enemy.")]
-    public Texture2D enemyIcon;
+    public Sprite enemyIcon;
     [Tooltip("A color to set the enemy to.")]
     public Color enemyColor = Color.white;
     [Tooltip("A list of stats and weights that determine what this enemy values. Unset stats will use perlin noise to determine weight.")]

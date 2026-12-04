@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7224430c19bc2b54cb387c2300cdd2f5, type: 3}
   m_Name: BeachEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTypeData
-  enemyName: TestEnemy
-  key: test_enemy
-  enemyIcon: {fileID: 0}
-  enemyColor: {r: 1, g: 0.8537484, b: 0.1745283, a: 1}
+  enemyName: Crab
+  key: crab
+  enemyIcon: {fileID: 21300000, guid: b4de72d5d06c05944b5e769caaf211a8, type: 3}
+  enemyColor: {r: 1, g: 1, b: 1, a: 1}
   valuedStats:
   - enemyStatData: {fileID: 11400000, guid: 14b0629b731413c4c83c422b77885bfb, type: 2}
     enemyWeight: 0.7

@@ -69,7 +69,7 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
 
     void Update()
     {
-        healthText.SetOffset(new Vector2(0, -0.75f * transform.localScale.y));
+        healthText.SetOffset(new Vector2(0, -0.9f * transform.localScale.y));
 
         if (spawnFrames > 0)
         {

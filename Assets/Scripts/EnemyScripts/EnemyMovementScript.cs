@@ -60,10 +60,12 @@ public class EnemyMovementScript : MonoBehaviour
         enemyStats = new EnemyStats();
         enemyStats.Initialize(points, position, enemyTypeData);
         player = GameObject.FindWithTag("Player");
+
         //enemyStats.PrintStats();
         ApplyStats();
         GetComponent<EnemyCombatScript>().Setup(player.transform, enemyStats);
         GetComponentInChildren<SpriteRenderer>().color = enemyTypeData.enemyColor;
+        GetComponentInChildren<SpriteRenderer>().sprite = enemyTypeData.enemyIcon;
     }
 
     private void ApplyStats()

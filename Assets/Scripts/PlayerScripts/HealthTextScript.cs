@@ -4,7 +4,7 @@ using UnityEngine;
 public class HealthTextScript : MonoBehaviour
 {
     Transform followTransform;
-    Vector3 offset = new Vector3(0, -1.3f, 0f);
+    Vector3 offset = new Vector3(0, -1.5f, 0f);
     [SerializeField] TextMeshPro textMesh;
 
     public void SetFollow(Transform transform) { followTransform = transform; }
