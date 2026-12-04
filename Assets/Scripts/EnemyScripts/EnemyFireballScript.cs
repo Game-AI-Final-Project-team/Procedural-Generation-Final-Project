@@ -15,7 +15,7 @@ public class EnemyFireballScript : MonoBehaviour
         moveSpeed = projectileSpeed;
         Invoke(nameof(KillProjectile), lifetime);
 
-        Vector2 direction = ((Vector2)transform.position - origin).normalized;
+        Vector2 direction = (origin - (Vector2)transform.position).normalized;
         rb.linearVelocity = (direction * moveSpeed) + force;
     }
 

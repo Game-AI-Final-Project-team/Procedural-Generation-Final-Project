@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2380599851032230240}
   - component: {fileID: 816377691377693503}
   - component: {fileID: 8612183928344977812}
+  - component: {fileID: 7283674579933322430}
   m_Layer: 7
   m_Name: Health
   m_TagString: Untagged
@@ -181,6 +182,33 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 816377691377693503}
   m_maskType: 0
+--- !u!50 &7283674579933322430
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2773146601997352966}
+  m_BodyType: 1
+  m_Simulated: 0
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &2821733073299566372
 GameObject:
   m_ObjectHideFlags: 0
@@ -451,10 +479,13 @@ MonoBehaviour:
   accelerationStatData: {fileID: 11400000, guid: ee0d4cded23ca5545ac1ecfefb1e2666, type: 2}
   rotationSpeedStatData: {fileID: 11400000, guid: 089717d4457f95a4587e6e293f4577b2, type: 2}
   rotationAccelerationStatData: {fileID: 11400000, guid: 93ac8a981d054474f97cce5632d12fc2, type: 2}
-  rb: {fileID: 9125140229789921480}
   player: {fileID: 0}
-  wallRadius: 4
-  allyRadius: 4
+  rotate: 0
+  destRotate: 0
+  wallRadius: 1.01
+  speedConstant: 3000
+  evasionConstant: 3000
+  allyRadius: 2
   avTotal: 0
   wall:
     serializedVersion: 2

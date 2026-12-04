@@ -22,6 +22,7 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
     [SerializeField] EnemyStatData projectileLifetime;
 
     private Transform player;
+
     private int damage;
     private int maxHealth;
     private int currentHealth;
@@ -73,6 +74,8 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
 
         if (!canShoot) return;
 
+        if (GetComponent<EnemyMovementScript>().destRotate != GetComponent<EnemyMovementScript>().rotate) return;
+
         Shoot();
 
         
@@ -80,12 +83,12 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
 
     void Shoot()
     {
-        Vector3 spawnPos = transform.position + transform.right * 1;
-        GameObject fireball = Instantiate(fireballPrefab, spawnPos, Quaternion.identity);
-        if (fireball.TryGetComponent<EnemyFireballScript>(out var fScript))
-            fScript.Init(transform.position, damage, rb.linearVelocity, _projectileSpeed, _projectileLifetime);
-        canShoot = false;
-        StartCoroutine(ShotCooldown());
+            Vector3 spawnPos = transform.position + transform.right * 1;
+            GameObject fireball = Instantiate(fireballPrefab, spawnPos, Quaternion.identity);
+            if (fireball.TryGetComponent<EnemyFireballScript>(out var fScript))
+                fScript.Init(player.position, damage, rb.linearVelocity, _projectileSpeed, _projectileLifetime);
+            canShoot = false;
+            StartCoroutine(ShotCooldown());
     }
 
     IEnumerator ShotCooldown()
