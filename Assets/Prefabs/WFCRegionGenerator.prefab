@@ -67,7 +67,7 @@ MonoBehaviour:
     canTouch: 01000000i
     gizmoColor: {r: 0.015574938, g: 0.13207549, b: 0.02216929, a: 1}
   - name: Beach
-    weight: 1.5
+    weight: 3
     canTouchSelf: 1
     canTouch: 0000000004000000i
     gizmoColor: {r: 0.9056604, g: 0.9031538, b: 0.61089355, a: 1}
