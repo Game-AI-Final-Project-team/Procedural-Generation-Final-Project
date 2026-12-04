@@ -79,7 +79,7 @@ public class EnemyCombatScript : MonoBehaviour, IHasHealth
 
         if (!canShoot) return;
 
-        if (GetComponent<EnemyMovementScript>().destRotate != GetComponent<EnemyMovementScript>().rotate) return;
+        //if (GetComponent<EnemyMovementScript>().destRotate != GetComponent<EnemyMovementScript>().rotate) return;
 
         Shoot();
     }
