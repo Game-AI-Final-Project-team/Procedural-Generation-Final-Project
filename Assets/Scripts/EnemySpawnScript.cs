@@ -17,6 +17,7 @@ public class EnemySpawnScript : MonoBehaviour
 
 	[Header("References")]
 	[SerializeField] Transform player;
+    [SerializeField] EnemyTypeData testEnemyTypeData;
 
 	private void Start()
     {
@@ -61,7 +62,7 @@ public class EnemySpawnScript : MonoBehaviour
 
             pointsCurrentlyAllocated += pointsForEnemy;
 
-            eScript.Init(player, pointsForEnemy);
+            eScript.Init(player, pointsForEnemy, testEnemyTypeData);
         }
         if (enemiesSpawned >= maxEnemiesTotal) return;
         StartCoroutine(SpawnTime());
@@ -75,7 +76,7 @@ public class EnemySpawnScript : MonoBehaviour
 
         float pointsForEnemy = 100;
 
-        eScript.Init(player, pointsForEnemy);
+        eScript.Init(player, pointsForEnemy, testEnemyTypeData);
         eScript.enemyStats.PrintStats();
     }
 

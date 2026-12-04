@@ -50,7 +50,7 @@ public class EnemyMovementScript : MonoBehaviour
 
     [SerializeField] public LayerMask enemy;
 
-	public void Init(Transform toTrack, float points)
+	public void Init(Transform toTrack, float points, EnemyTypeData enemyTypeData)
     {
         wallRadius = transform.localScale.x * wallRadius;
         avTotal = rotationVelocity;
@@ -58,11 +58,12 @@ public class EnemyMovementScript : MonoBehaviour
         Vector2Int position = new Vector2Int((int)transform.position.x, (int)transform.position.y);
         rb = GetComponent<Rigidbody2D>();
         enemyStats = new EnemyStats();
-        enemyStats.Initialize(points, position);
+        enemyStats.Initialize(points, position, enemyTypeData);
         player = GameObject.FindWithTag("Player");
         //enemyStats.PrintStats();
         ApplyStats();
         GetComponent<EnemyCombatScript>().Setup(player.transform, enemyStats);
+        GetComponentInChildren<SpriteRenderer>().color = enemyTypeData.enemyColor;
     }
 
     private void ApplyStats()

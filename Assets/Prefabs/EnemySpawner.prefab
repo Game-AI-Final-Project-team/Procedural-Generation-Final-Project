@@ -119,6 +119,7 @@ MonoBehaviour:
   randomPointVariance: 20
   spawnPositions: []
   player: {fileID: 0}
+  testEnemyTypeData: {fileID: 11400000, guid: 5c1aa9fb2ab9d9c45bf2016d140d2b10, type: 2}
 --- !u!1 &7891780729735403424
 GameObject:
   m_ObjectHideFlags: 0

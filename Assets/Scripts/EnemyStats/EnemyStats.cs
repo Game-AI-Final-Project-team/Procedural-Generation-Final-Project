@@ -16,13 +16,13 @@ public class EnemyStats
 
     List<Stat> stats;
 
-    public void Initialize(float points, Vector2Int position)
+    public void Initialize(float points, Vector2Int position, EnemyTypeData enemyTypeData)
     {
         stats = GetAllStatData();
-        AllocatePoints(points, position);
+        AllocatePoints(points, position, enemyTypeData);
     }
 
-    public void AllocatePoints(float points, Vector2Int position)
+    public void AllocatePoints(float points, Vector2Int position, EnemyTypeData enemyTypeData)
     {
         _enemyPointsGiven = points;
         _pointsUsed = 0f;
@@ -37,7 +37,15 @@ public class EnemyStats
         for (int i = 0; i < numStats; i++)
         {
             Stat stat = stats[i];
-            weights[i] = Mathf.Pow(stat.perlinNoise.GetNoiseValue(position), Contrast);
+            EnemyTypeStatWeight statWeight = enemyTypeData.valuedStats.FirstOrDefault(e => e.enemyStatData.key == stat.statKey);
+            if (statWeight != null)
+            {
+                weights[i] = statWeight.enemyWeight;
+            }
+            else
+            {
+                weights[i] = Mathf.Pow(stat.perlinNoise.GetNoiseValue(position), Contrast) * enemyTypeData.perlinNoiseFactor; 
+            }
             capacity[i] = MaxPoints(stat);
             allStats[i] = true;
             floatStats[i] = stat is StatFloat;

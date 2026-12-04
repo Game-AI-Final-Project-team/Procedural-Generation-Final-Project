@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7224430c19bc2b54cb387c2300cdd2f5, type: 3}
+  m_Name: TestEnemyTypeData
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTypeData
+  enemyName: TestEnemy
+  key: test_enemy
+  enemyIcon: {fileID: 0}
+  enemyColor: {r: 0.8301887, g: 0.254539, b: 0.254539, a: 1}
+  valuedStats:
+  - enemyStatData: {fileID: 11400000, guid: 14b0629b731413c4c83c422b77885bfb, type: 2}
+    enemyWeight: 1
+  - enemyStatData: {fileID: 11400000, guid: 986bc66874dbb274a9a2d1c78dde87ca, type: 2}
+    enemyWeight: 1
+  - enemyStatData: {fileID: 11400000, guid: 2af78e1619bf8b14a9bf66d6612f71c0, type: 2}
+    enemyWeight: 1
+  perlinNoiseFactor: 1

@@ -21,11 +21,11 @@ public class EnemyMovementScriptOld : MonoBehaviour
 
 	private EnemyStats enemyStats = new EnemyStats();
 
-    public void Init(Transform toTrack, float points)
+    public void Init(Transform toTrack, float points, EnemyTypeData enemyTypeData)
 	{
         target = toTrack;
 		Vector2Int position = new Vector2Int((int)transform.position.x, (int)transform.position.y);
-		enemyStats.Initialize(points, position);
+		enemyStats.Initialize(points, position, enemyTypeData);
 		enemyStats.PrintStats();
 		ApplyStats();
 	}
