@@ -241,14 +241,14 @@ public class EnemyMovementScript : MonoBehaviour
         {
             //rotationVelocity = 0;
             //avTotal = 0;
-            if ((rotate < destRotate && rotate > 0) || (rotate > destRotate && rotate < 0))
+            if ((rotate < destRotate))
             {
                 if (rotationVelocity < maxRotationSpeed)
                 {
                     rotationVelocity += rotationAcceleration * 3;
                 }
             }
-            if ((rotate > destRotate && rotate > 0) || (rotate < destRotate && rotate < 0))
+            if ((rotate > destRotate))
             {
                 if (rotationVelocity > -maxRotationSpeed)
                 {
@@ -264,7 +264,8 @@ public class EnemyMovementScript : MonoBehaviour
             
         }
 
-        //fixRotation();
+        fixRotation();
+        fixRotation();
 
         transform.eulerAngles = new Vector3(0, 0, (rotate *(180/3.14f)));
 
